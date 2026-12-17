@@ -4,7 +4,7 @@
 
 ## About
 
-DevStore is a small apparel storefront built with Next.js and TypeScript. The home page features three items from a five-product catalog. Search for `java` to find a hoodie outside the featured selection, open its product page, and choose **Adicionar ao carrinho**. Adding the hoodie twice increases its quantity while the header still shows **Cart (1)**. The counter tracks distinct products.
+DevStore is a small apparel storefront built with Next.js and TypeScript. The home page features three items from a five-product catalog. Search for `java` to find a hoodie outside the featured selection, open its product page, select a size, and choose **Adicionar ao carrinho**. Open **Cart** to see quantities and remove a size. Adding the same size twice increases its quantity. Other sizes appear on separate rows, while the header counts distinct products.
 
 The project demonstrates how one storefront can run with a Node.js API or as a static site on GitHub Pages. Both versions use the same catalog. React keeps the cart in memory as you navigate, so refreshing the page starts a new cart.
 
@@ -28,7 +28,7 @@ Next.js App Router generates a page for each product slug. React handles the sea
 | [Catalog](./public/api/products/catalog.json) and [data access](./src/data) | Product IDs, slugs, prices, descriptions and image paths. Both builds read these same five records. |
 | [Product API](./src/app/api/products) | The Node.js app exposes the full catalog, featured items, search and lookup by slug under `/api/products`. On Pages, the browser reads the static catalog and filters by product title. |
 | [Components](./src/components) and [cart context](./src/contexts/cart-context.tsx) | The header contains the search form and cart counter. The add-to-cart button updates a context shared across store routes. |
-| [Cypress tests](./cypress/e2e) and [GitHub Actions](./.github/workflows) | Five end-to-end tests cover search and cart behavior. CI runs lint, builds the server app and exercises it with Cypress. A separate workflow publishes the static export on pushes to `main`. |
+| [Cypress tests](./cypress/e2e) and [GitHub Actions](./.github/workflows) | End-to-end tests cover search, size selection and cart behavior. CI runs lint, builds the server app and exercises it with Cypress. A separate workflow publishes the static export on pushes to `main`. |
 
 ## How to test locally
 

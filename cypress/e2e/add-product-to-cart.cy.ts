@@ -1,36 +1,59 @@
-describe('add product to cart', () => {
-  beforeEach(() => {
-    cy.visit('/')
+describe('shopping cart', () => {
+  const cart = () => cy.contains('button', /^Cart \(\d+\)$/)
+  const add = () => cy.contains('button', 'Adicionar ao carrinho')
+  const panel = () => cy.get('section[aria-label="Carrinho"]')
+  const selectSize = (size: string) => cy.contains('fieldset label', new RegExp('^' + size + '$')).click()
+  const openProduct = () => cy.get('a[href^="/product"]').first().click()
+
+  beforeEach(() => cy.visit('/'))
+
+  it('shows an empty cart and closes on Escape or an outside click', () => {
+    cart().click().should('have.attr', 'aria-expanded', 'true')
+    panel().should('be.visible').and('contain', 'Seu carrinho está vazio.')
+    cy.get('body').type('{esc}')
+    cart().should('be.focused').and('have.attr', 'aria-expanded', 'false')
+    cart().click()
+    cy.get('input[name=q]').click()
+    panel().should('not.be.visible')
   })
 
-  it('should be able to navigate to the product page and add it to the cart', () => {
-    cy.get('a[href^="/product"]').first().click()
-
-    cy.location('pathname').should('include', '/product')
-    cy.contains('Adicionar ao carrinho').click()
-
-    cy.contains('Cart (1)').should('exist')
+  it('requires a size and combines repeated additions of the same variant', () => {
+    openProduct()
+    add().should('be.disabled')
+    selectSize('M')
+    cy.get('input[value=M]').should('be.checked')
+    add().should('be.enabled').click().click()
+    cart().should('contain', 'Cart (1)').click()
+    panel().find('li').should('have.length', 1).and('contain', 'Tamanho M · Qtd. 2')
   })
 
-  it('should not count duplicated products on cart', () => {
-    cy.get('a[href^="/product"]').first().click()
-
-    cy.location('pathname').should('include', '/product')
-    cy.contains('Adicionar ao carrinho').click()
-    cy.contains('Adicionar ao carrinho').click()
-
-    cy.contains('Cart (1)').should('exist')
+  it('lists and removes sizes independently and returns to the empty state', () => {
+    openProduct()
+    selectSize('P')
+    add().click()
+    selectSize('GG')
+    add().click()
+    cart().should('contain', 'Cart (1)').click()
+    panel().find('li').should('have.length', 2)
+    panel().find('button[aria-label$="tamanho P"]').click()
+    panel().find('li').should('have.length', 1).and('contain', 'Tamanho GG')
+    panel().find('button[aria-label$="tamanho GG"]').click()
+    panel().should('contain', 'Seu carrinho está vazio.')
+    cart().should('contain', 'Cart (0)')
   })
 
-  it('should be able to search for a product and add it to the cart', () => {
+  it('keeps cart items when navigating from search to another product', () => {
     cy.searchByQuery('moletom')
-
-    cy.get('a[href^="/product"]').first().click()
-
-    cy.location('pathname').should('include', '/product')
-
-    cy.contains('Adicionar ao carrinho').click()
-
-    cy.contains('Cart (1)').should('exist')
+    cy.get('a[href$="/product/moletom-java-2023"]').click()
+    selectSize('G')
+    add().click()
+    cy.contains('a', /^devstore$/).click()
+    openProduct()
+    add().should('be.disabled')
+    selectSize('M')
+    add().click()
+    cart().should('contain', 'Cart (2)').click()
+    panel().find('li').should('have.length', 2)
+    panel().should('contain', 'Moletom Java 2023')
   })
 })

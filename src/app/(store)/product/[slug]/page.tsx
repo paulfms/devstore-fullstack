@@ -4,7 +4,7 @@ import { Metadata } from 'next'
 import { products } from '@/data/catalog'
 import { getProduct } from '@/data/get-product'
 import { productImage } from '@/data/product-image'
-import { AddToCartButton } from '@/components/add-to-cart-button'
+import { ProductOptions } from '@/components/product-options'
 
 interface ProductProps {
   params: Promise<{ slug: string }>
@@ -67,38 +67,7 @@ export default async function ProductPage({ params }: ProductProps) {
           </span>
         </div>
 
-        <div className="mt-8 space-y-4">
-          <span className="block font-semibold">Tamanhos</span>
-
-          <div className="flex gap-2">
-            <button
-              type="button"
-              className="flex h-9 w-14 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-sm font-semibold"
-            >
-              P
-            </button>
-            <button
-              type="button"
-              className="flex h-9 w-14 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-sm font-semibold"
-            >
-              M
-            </button>
-            <button
-              type="button"
-              className="flex h-9 w-14 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-sm font-semibold"
-            >
-              G
-            </button>
-            <button
-              type="button"
-              className="flex h-9 w-14 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-sm font-semibold"
-            >
-              GG
-            </button>
-          </div>
-        </div>
-
-        <AddToCartButton productId={product.id} />
+        <ProductOptions key={product.id} product={product} />
       </div>
     </div>
   )

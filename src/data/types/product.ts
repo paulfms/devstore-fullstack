@@ -7,3 +7,6 @@ export interface Product {
     description: string
     featured: boolean
   }
+
+export const productSizes = ['P', 'M', 'G', 'GG'] as const
+export type ProductSize = (typeof productSizes)[number]
