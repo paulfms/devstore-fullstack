@@ -1,6 +1,6 @@
 # DevStore
 
-[English](./README.md) · **Português** · [Abrir a demonstração](https://paulfms.github.io/projeto-devstore-fullstack/)
+[English](./README.md) · **Português** · [Abrir a demonstração](https://paulfms.github.io/devstore-fullstack/)
 
 ## Sobre
 
@@ -35,7 +35,7 @@ O App Router do Next.js gera uma página para cada produto a partir do seu ident
 Use Git e Node.js 24 com Corepack. O Corepack seleciona a versão do pnpm definida no projeto. Como o catálogo já está no repositório, você pode iniciar a aplicação sem configurar banco de dados ou credenciais de API.
 
 ```sh
-git clone https://github.com/paulfms/projeto-devstore-fullstack.git
+git clone https://github.com/paulfms/devstore-fullstack.git
 cd projeto-devstore-fullstack
 corepack pnpm install --frozen-lockfile
 corepack pnpm dev
