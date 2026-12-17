@@ -8,6 +8,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.GITHUB_PAGES === 'true'
+    ? 'https://paulfms.github.io'
+    : process.env.APP_URL || 'http://localhost:3000'),
   title: {
     template: '%s | devstore',
     default: 'devstore',

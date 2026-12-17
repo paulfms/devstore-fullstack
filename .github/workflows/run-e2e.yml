@@ -1,54 +1,30 @@
 name: Cypress Tests
 
-on: 
-  - push
-  - pull_request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
-   cypress-run:
-     runs-on: ubuntu-22.04
-
-     steps:
-       - name: Checkout
-         uses: actions/checkout@v4
- 
-       - name: Install Node.js
-         uses: actions/setup-node@v4
-         with:
-           node-version: 22
- 
-       - name: Install PNPM
-         uses: pnpm/action-setup@v4
-         with:
-           version: 10
-           run_install: false
- 
-       - name: Get pnpm store directory
-         shell: bash
-         run: |
-           STORE_PATH=$(pnpm store path --silent)
-           echo "STORE_PATH=$STORE_PATH" >> $GITHUB_ENV
-           echo "STORE_PATH=$STORE_PATH"
-           export STORE_PATH
-   
-       - uses: actions/cache@v4
-         name: Setup pnpm cache
-         env:
-           STORE_PATH: ${{ env.STORE_PATH }}
-         with:
-           path: ${{ env.STORE_PATH }}
-           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-           restore-keys: |
-             ${{ runner.os }}-pnpm-store-
- 
-       - name: Install dependencies
-         run: pnpm install
- 
-       - name: Cypress run
-         uses: cypress-io/github-action@v6
-         env: 
-           APP_URL: "http://localhost:3000"
-           NEXT_PUBLIC_API_BASE_URL: "https://ignite-devstore-api.vercel.app"
-         with:
-           build: npm run build
-           start: npm start
+  cypress-run:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: corepack pnpm install --frozen-lockfile
+      - run: corepack pnpm lint
+      - run: corepack pnpm build
+      - name: Test the storefront
+        run: |
+          corepack pnpm start > /tmp/devstore.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          curl --fail --silent --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/ > /dev/null
+          corepack pnpm exec cypress run

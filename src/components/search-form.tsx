@@ -14,21 +14,19 @@ export function SearchForm() {
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
-    const data = Object.fromEntries(formData)
-
-    const query = data.q
+    const query = String(formData.get('q') ?? '').trim()
 
     if (!query) {
       return null
     }
 
-    router.push(`/search?q=${query}`)
+    router.push(`/search?${new URLSearchParams({ q: query })}`)
   }
 
   return (
     <form
       onSubmit={handleSearch}
-      className="flex w-[320px] items-center gap-3 rounded-full bg-zinc-900 px-5 py-3 ring-zinc-700"
+      className="flex w-full sm:w-[320px] items-center gap-3 rounded-full bg-zinc-900 px-5 py-3 ring-zinc-700"
     >
       <Search className="w-5 h-5 text-zinc-500" />
 
@@ -36,7 +34,7 @@ export function SearchForm() {
         name="q"
         defaultValue={query ?? ''}
         placeholder="Buscar produtos..."
-        className="flex-1 bg-transparent text-sm outline-none placeholder:text-zinc-500"
+        className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-zinc-500"
         required
       />
     </form>

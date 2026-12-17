@@ -1,16 +1,14 @@
-import { z } from 'zod'
-
-import data from '../data.json'
+import { products } from '@/data/catalog'
 
 export async function GET(
   _: Request,
-  { params }: { params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
 ) {
   await new Promise((resolve) => setTimeout(resolve, 1000))
 
-  const slug = z.string().parse(params.slug)
+  const { slug } = await params
 
-  const product = data.products.find((product) => product.slug === slug)
+  const product = products.find((product) => product.slug === slug)
 
   if (!product) {
     return Response.json({ message: 'Product not found.' }, { status: 400 })

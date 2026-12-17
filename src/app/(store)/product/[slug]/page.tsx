@@ -1,55 +1,40 @@
 import Image from 'next/image'
 import { Metadata } from 'next'
 
-import { api } from '@/data/api'
-import { Product } from '@/data/types/product'
+import { products } from '@/data/catalog'
+import { getProduct } from '@/data/get-product'
+import { productImage } from '@/data/product-image'
 import { AddToCartButton } from '@/components/add-to-cart-button'
 
 interface ProductProps {
-  params: {
-    slug: string
-  }
-}
-
-async function getProduct(slug: string): Promise<Product> {
-  const response = await api(`/products/${slug}`, {
-    next: {
-      revalidate: 60 * 60, // 1 hour
-    },
-  })
-
-  const product = await response.json()
-
-  return product
+  params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({
   params,
 }: ProductProps): Promise<Metadata> {
-  const product = await getProduct(params.slug)
+  const product = getProduct((await params).slug)
 
   return {
     title: product.title,
+    openGraph: { images: [{ url: productImage(product.image), alt: product.title }] },
   }
 }
 
-export async function generateStaticParams() {
-  const response = await api('/products/featured')
-  const products: Product[] = await response.json()
-
+export function generateStaticParams() {
   return products.map((product) => {
     return { slug: product.slug }
   })
 }
 
 export default async function ProductPage({ params }: ProductProps) {
-  const product = await getProduct(params.slug)
+  const product = getProduct((await params).slug)
 
   return (
-    <div className="relative grid max-h-[860px] grid-cols-3">
-      <div className="col-span-2 overflow-hidden">
+    <div className="relative grid gap-4 lg:max-h-[860px] lg:grid-cols-3">
+      <div className="overflow-hidden lg:col-span-2">
         <Image
-          src={product.image}
+          src={productImage(product.image)}
           alt=""
           width={1000}
           height={1000}
@@ -57,7 +42,7 @@ export default async function ProductPage({ params }: ProductProps) {
         />
       </div>
 
-      <div className="flex flex-col justify-center px-12">
+      <div className="flex flex-col justify-center lg:px-12">
         <h1 className="text-3xl font-bold leading-tight">{product.title}</h1>
 
         <p className="mt-2 leading-relaxed text-zinc-400">
