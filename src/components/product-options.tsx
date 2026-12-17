@@ -12,13 +12,13 @@ export function ProductOptions({ product }: { product: Product }) {
   function addSelectedSize() {
     if (!size) return
     addToCart(product, size)
-    setNotice(`Tamanho ${size} adicionado ao carrinho.`)
+    setNotice(`Size ${size} added to your cart.`)
   }
 
   return (
     <>
       <fieldset className="mt-8">
-        <legend className="font-semibold">Tamanhos</legend>
+        <legend className="font-semibold">Sizes</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {productSizes.map(option => (
             <label key={option} className="cursor-pointer">
@@ -41,7 +41,7 @@ export function ProductOptions({ product }: { product: Product }) {
         </div>
       </fieldset>
       <p aria-live="polite" className="mt-3 min-h-5 text-sm text-zinc-400">
-        {size ? notice : 'Selecione um tamanho para adicionar ao carrinho.'}
+        {size ? notice : 'Choose a size to add this item to your cart.'}
       </p>
       <button
         type="button"
@@ -49,7 +49,7 @@ export function ProductOptions({ product }: { product: Product }) {
         onClick={addSelectedSize}
         className="mt-3 flex h-12 cursor-pointer items-center justify-center rounded-full bg-emerald-600 font-semibold text-white transition-colors enabled:hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-400"
       >
-        Adicionar ao carrinho
+        Add to cart
       </button>
     </>
   )
