@@ -4,7 +4,7 @@
 
 ## About
 
-DevStore is a small apparel storefront built with Next.js and TypeScript. The home page features three items from a five-product catalog. Search for `java` to find a hoodie outside the featured selection, open its product page, select a size, and choose **Adicionar ao carrinho**. Open **Cart** to see quantities and remove a size. Adding the same size twice increases its quantity. Other sizes appear on separate rows, while the header counts distinct products.
+DevStore is a small apparel storefront built with Next.js and TypeScript. The home page features three items from a five-product catalog. Search for `java` to find a hoodie outside the featured selection, open its product page, select a size, and choose **Add to cart**. Open **Cart** to see quantities and remove a size. Adding the same size twice increases its quantity. Other sizes appear on separate rows, while the header counts distinct products.
 
 The project demonstrates how one storefront can run with a Node.js API or as a static site on GitHub Pages. Both versions use the same catalog. React keeps the cart in memory as you navigate, so refreshing the page starts a new cart.
 
@@ -14,9 +14,9 @@ The project demonstrates how one storefront can run with a Node.js API or as a s
 
 ![Desktop storefront with one large featured hoodie and two smaller product cards](./docs/screenshots/desktop-storefront.jpg)
 
-| Tablet · Search results for “moletom” | Mobile · Product details after adding a hoodie |
+| Tablet · Search results for “hoodie” | Mobile · Product details after adding a hoodie |
 | --- | --- |
-| ![Tablet layout with four matching hoodies in a two-column grid](./docs/screenshots/tablet-search.jpg) | ![Mobile product page for Moletom Java 2023 with the price, add-to-cart button and cart count of one](./docs/screenshots/mobile-product.jpg) |
+| ![Tablet layout with four matching hoodies in a two-column grid](./docs/screenshots/tablet-search.jpg) | ![Mobile product page for Java 2023 Hoodie with the price, add-to-cart button and cart count of one](./docs/screenshots/mobile-product.jpg) |
 
 ## Technologies and structure
 

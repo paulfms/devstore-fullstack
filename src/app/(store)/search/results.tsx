@@ -29,8 +29,8 @@ export function SearchResults() {
   }, [])
 
   if (!query) redirect('/')
-  if (failed) return <p>Não foi possível carregar os produtos. Recarregue a página para tentar novamente.</p>
-  if (!catalog) return <p>Buscando produtos…</p>
+  if (failed) return <p>We couldn’t load the products. Refresh the page to try again.</p>
+  if (!catalog) return <p>Loading products…</p>
 
   const products = catalog.filter(product =>
     product.title.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
@@ -39,10 +39,10 @@ export function SearchResults() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm">
-        Resultados para: <span className="font-semibold">{query}</span>
+        Results for <span className="font-semibold">{query}</span>
       </p>
 
-      {products.length === 0 && <p>Nenhum produto encontrado.</p>}
+      {products.length === 0 && <p>No products found.</p>}
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => {
@@ -64,7 +64,7 @@ export function SearchResults() {
               <div className="absolute bottom-4 right-4 lg:bottom-10 lg:right-10 h-12 flex items-center gap-2 max-w-[calc(100%-2rem)] lg:max-w-[280px] rounded-full border-2 border-zinc-500 bg-black/60 p-1 pl-5">
                 <span className="text-sm truncate">{product.title}</span>
                 <span className="flex h-full items-center justify-center rounded-full bg-violet-500 px-4 font-semibold">
-                  {product.price.toLocaleString('pt-BR', {
+                  {product.price.toLocaleString('en-US', {
                     style: 'currency',
                     currency: 'BRL',
                     minimumFractionDigits: 0,

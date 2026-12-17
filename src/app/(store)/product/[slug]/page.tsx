@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: ProductProps) {
 
         <div className="mt-8 flex items-center gap-3">
           <span className="inline-block rounded-full bg-violet-500 px-5 py-2.5 font-semibold">
-            {product.price.toLocaleString('pt-BR', {
+            {product.price.toLocaleString('en-US', {
               style: 'currency',
               currency: 'BRL',
               minimumFractionDigits: 0,
@@ -59,8 +59,8 @@ export default async function ProductPage({ params }: ProductProps) {
             })}
           </span>
           <span className="text-sm text-zinc-400">
-            Em até 12x s/ juros de{' '}
-            {(product.price / 12).toLocaleString('pt-BR', {
+            Up to 12 interest-free payments of{' '}
+            {(product.price / 12).toLocaleString('en-US', {
               style: 'currency',
               currency: 'BRL',
             })}

@@ -4,7 +4,7 @@
 
 ## Sobre
 
-A DevStore é uma vitrine de roupas feita com Next.js e TypeScript. A página inicial exibe três destaques de um catálogo com cinco produtos. Busque por `java` para encontrar um moletom que não aparece na vitrine, abra a página do produto, selecione um tamanho e clique em **Adicionar ao carrinho**. Abra **Cart** para consultar as quantidades e remover um tamanho. Adicionar o mesmo tamanho duas vezes aumenta a quantidade. Outros tamanhos aparecem em linhas separadas, e o cabeçalho conta os produtos distintos.
+A DevStore é uma vitrine de roupas feita com Next.js e TypeScript. A página inicial exibe três destaques de um catálogo com cinco produtos. Busque por `java` para encontrar um moletom que não aparece na vitrine, abra a página do produto, selecione um tamanho e clique em **Add to cart**. Abra **Cart** para consultar as quantidades e remover um tamanho. Adicionar o mesmo tamanho duas vezes aumenta a quantidade. Outros tamanhos aparecem em linhas separadas, e o cabeçalho conta os produtos distintos.
 
 O projeto mostra como executar a mesma loja com uma API em Node.js ou como site estático no GitHub Pages. As duas versões usam o mesmo catálogo. O React mantém o carrinho em memória durante a navegação. Ao recarregar a página, o carrinho começa vazio.
 
@@ -14,9 +14,9 @@ O projeto mostra como executar a mesma loja com uma API em Node.js ou como site 
 
 ![Vitrine no desktop com um moletom em destaque e dois produtos em cartões menores](./docs/screenshots/desktop-storefront.jpg)
 
-| Tablet · Resultados da busca por “moletom” | Celular · Detalhes do produto após adicionar um moletom |
+| Tablet · Resultados da busca por “hoodie” | Celular · Detalhes do produto após adicionar um moletom |
 | --- | --- |
-| ![Busca no tablet com quatro moletons organizados em duas colunas](./docs/screenshots/tablet-search.jpg) | ![Página do Moletom Java 2023 no celular com preço, botão de adicionar e contador do carrinho em um](./docs/screenshots/mobile-product.jpg) |
+| ![Busca no tablet com quatro moletons organizados em duas colunas](./docs/screenshots/tablet-search.jpg) | ![Página do Java 2023 Hoodie no celular com preço, botão de adicionar e contador do carrinho em um](./docs/screenshots/mobile-product.jpg) |
 
 ## Tecnologias e estrutura
 

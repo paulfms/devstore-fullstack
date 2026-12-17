@@ -57,13 +57,13 @@ export function CartWidget() {
 
       <section
         id={panelId}
-        aria-label="Carrinho"
+        aria-label="Shopping cart"
         hidden={!open}
         className="absolute top-full right-0 z-50 mt-2 w-full max-w-88 rounded-2xl border border-zinc-700 bg-zinc-900 p-4 shadow-xl sm:w-80"
       >
-        <h2 className="font-semibold">Seu carrinho</h2>
+        <h2 className="font-semibold">Your cart</h2>
         {items.length === 0 ? (
-          <p className="mt-3 text-sm text-zinc-400">Seu carrinho está vazio.</p>
+          <p className="mt-3 text-sm text-zinc-400">Your cart is empty.</p>
         ) : (
           <ul className="mt-2 max-h-[50dvh] divide-y divide-zinc-800 overflow-y-auto">
             {items.map(({ product, size, quantity }) => (
@@ -71,11 +71,11 @@ export function CartWidget() {
                 <Image src={productImage(product.image)} width={44} height={44} alt="" className="size-11 rounded-lg bg-zinc-800 object-contain" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{product.title}</p>
-                  <p className="mt-1 text-xs text-zinc-400">Tamanho {size} · Qtd. {quantity}</p>
+                  <p className="mt-1 text-xs text-zinc-400">Size {size} · Qty {quantity}</p>
                 </div>
                 <button
                   type="button"
-                  aria-label={`Remover ${product.title}, tamanho ${size}`}
+                  aria-label={`Remove ${product.title}, size ${size}`}
                   onClick={() => {
                     removeFromCart(product.id, size)
                     trigger.current?.focus()

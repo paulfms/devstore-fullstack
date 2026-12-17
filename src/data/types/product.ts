@@ -8,5 +8,5 @@ export interface Product {
     featured: boolean
   }
 
-export const productSizes = ['P', 'M', 'G', 'GG'] as const
+export const productSizes = ['S', 'M', 'L', 'XL'] as const
 export type ProductSize = (typeof productSizes)[number]
