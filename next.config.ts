@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next'
 
 const pages = process.env.GITHUB_PAGES === 'true'
-const basePath = pages ? '/projeto-devstore-fullstack' : ''
+const basePath = pages ? '/devstore-fullstack' : ''
 
 const nextConfig: NextConfig = {
   basePath,
