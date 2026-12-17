@@ -7,7 +7,7 @@ import { SearchForm } from './search-form'
 
 export function Header() {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
+    <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
       <div className="flex min-w-0 flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-5">
         <Link href="/" className="text-2xl font-extrabold text-white">
           devstore

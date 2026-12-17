@@ -4,7 +4,7 @@
 
 ## Sobre
 
-A DevStore é uma vitrine de roupas feita com Next.js e TypeScript. A página inicial exibe três destaques de um catálogo com cinco produtos. Busque por `java` para encontrar um moletom que não aparece na vitrine, abra a página do produto e clique em **Adicionar ao carrinho**. Ao adicionar o mesmo moletom duas vezes, a quantidade aumenta e o cabeçalho continua mostrando **Cart (1)**. O contador representa o número de produtos distintos.
+A DevStore é uma vitrine de roupas feita com Next.js e TypeScript. A página inicial exibe três destaques de um catálogo com cinco produtos. Busque por `java` para encontrar um moletom que não aparece na vitrine, abra a página do produto, selecione um tamanho e clique em **Adicionar ao carrinho**. Abra **Cart** para consultar as quantidades e remover um tamanho. Adicionar o mesmo tamanho duas vezes aumenta a quantidade. Outros tamanhos aparecem em linhas separadas, e o cabeçalho conta os produtos distintos.
 
 O projeto mostra como executar a mesma loja com uma API em Node.js ou como site estático no GitHub Pages. As duas versões usam o mesmo catálogo. O React mantém o carrinho em memória durante a navegação. Ao recarregar a página, o carrinho começa vazio.
 
@@ -28,7 +28,7 @@ O App Router do Next.js gera uma página para cada produto a partir do seu ident
 | [Catálogo](./public/api/products/catalog.json) e [acesso aos dados](./src/data) | IDs, slugs, preços, descrições e caminhos das imagens. As duas versões leem os mesmos cinco registros. |
 | [API de produtos](./src/app/api/products) | Em Node.js, as rotas em `/api/products` oferecem listagem, destaques, busca e consulta por slug. No Pages, o navegador lê o catálogo estático e filtra os produtos pelo título. |
 | [Componentes](./src/components) e [contexto do carrinho](./src/contexts/cart-context.tsx) | Cabeçalho, formulário de busca e botão de adicionar ao carrinho compõem a interface. O contexto mantém os itens durante a navegação entre as páginas da loja. |
-| [Testes Cypress](./cypress/e2e) e [GitHub Actions](./.github/workflows) | Cinco testes de ponta a ponta cobrem a busca e o carrinho. A integração contínua verifica o código com ESLint, compila a aplicação e executa o Cypress. Outro workflow publica a versão estática a cada alteração na `main`. |
+| [Testes Cypress](./cypress/e2e) e [GitHub Actions](./.github/workflows) | Os testes de ponta a ponta cobrem a busca, a seleção de tamanho e o carrinho. A integração contínua verifica o código com ESLint, compila a aplicação e executa o Cypress. Outro workflow publica a versão estática a cada alteração na `main`. |
 
 ## Como testar localmente
 

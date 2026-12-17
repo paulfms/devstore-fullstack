@@ -1,42 +1,39 @@
 'use client'
 
 import { ReactNode, createContext, useContext, useState } from 'react'
+import type { Product, ProductSize } from '@/data/types/product'
 
 interface CartItem {
-  productId: number
+  product: Product
+  size: ProductSize
   quantity: number
 }
 
 interface CartContextType {
   items: CartItem[]
-  addToCart: (productId: number) => void
+  addToCart: (product: Product, size: ProductSize) => void
+  removeFromCart: (productId: number, size: ProductSize) => void
 }
 
 const CartContext = createContext({} as CartContextType)
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [cartItems, setCartItems] = useState<CartItem[]>([])
+  const [items, setItems] = useState<CartItem[]>([])
 
-  function addToCart(productId: number) {
-    setCartItems((state) => {
-      const productInCart = state.some((item) => item.productId === productId)
-
-      if (productInCart) {
-        return state.map((item) => {
-          if (item.productId === productId) {
-            return { ...item, quantity: item.quantity + 1 }
-          } else {
-            return item
-          }
-        })
-      } else {
-        return [...state, { productId, quantity: 1 }]
-      }
+  function addToCart(product: Product, size: ProductSize) {
+    setItems(current => {
+      const existing = current.find(item => item.product.id === product.id && item.size === size)
+      if (!existing) return [...current, { product, size, quantity: 1 }]
+      return current.map(item => item === existing ? { ...item, quantity: item.quantity + 1 } : item)
     })
   }
 
+  function removeFromCart(productId: number, size: ProductSize) {
+    setItems(current => current.filter(item => item.product.id !== productId || item.size !== size))
+  }
+
   return (
-    <CartContext.Provider value={{ items: cartItems, addToCart }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart }}>
       {children}
     </CartContext.Provider>
   )
