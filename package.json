@@ -6,27 +6,32 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "build:pages": "GITHUB_PAGES=true next build"
   },
   "dependencies": {
     "lucide-react": "^0.503.0",
-    "next": "15.3.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwind-merge": "^3.2.0",
-    "zod": "^3.24.3"
+    "next": "16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.2.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@rocketseat/eslint-config": "^2.2.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "cypress": "^14.3.2",
+    "cypress": "^16.6.0",
     "eslint": "^9.25.1",
-    "eslint-config-next": "15.3.1",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4.1.5",
     "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "cypress",
+      "sharp"
+    ]
   }
 }

@@ -1,11 +1,7 @@
 import { ImageResponse } from 'next/og'
 import colors from 'tailwindcss/colors'
 
-import { api } from '@/data/api'
-import { Product } from '@/data/types/product'
-import { env } from '@/env'
-
-export const runtime = 'edge'
+import { getProduct } from '@/data/get-product'
 
 export const alt = ''
 
@@ -16,26 +12,14 @@ export const size = {
 
 export const contentType = 'image/png'
 
-async function getProduct(slug: string): Promise<Product> {
-  const response = await api(`/products/${slug}`, {
-    next: {
-      revalidate: 60 * 15, // 15 minutes
-    },
-  })
-
-  const product = await response.json()
-
-  return product
-}
-
 export default async function OgImage({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }) {
-  const product = await getProduct(params.slug)
+  const product = getProduct((await params).slug)
 
-  const productImageURL = new URL(product.image, env.APP_URL).toString()
+  const productImageURL = new URL(product.image, process.env.APP_URL || 'http://localhost:3000').toString()
 
   return new ImageResponse(
     (
@@ -48,6 +32,8 @@ export default async function OgImage({
           flexDirection: 'column',
         }}
       >
+        {/* ImageResponse renders its own image elements on the server. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={productImageURL} alt="" style={{ width: '100%' }} />
       </div>
     ),
